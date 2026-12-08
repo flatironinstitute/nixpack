@@ -2310,13 +2310,29 @@ pkgStruct = {
             { pkg = triqs-cthyb.withPrefs { variants = { complex = true; }; };
               projection = "{name}-complex/{version}";
             }
-            triqs-dft-tools
-            triqs-maxent
-            triqs-omegamaxent-interface
-            triqs-tprf
             triqs-ctseg
+            triqs-dftkit
             triqs-hartree-fock
             triqs-hubbardi
+            triqs-maxent
+            triqs-modest
+            triqs-tprf
+          ] ++
+          [
+            { pkg = triqs-ctint;
+              postscript = ''
+                depends_on("triqs/mpi-${triqs.spec.version}")
+                depends_on("triqs-hartree-fock/mpi-${triqs-hartree-fock.spec.version}")
+              '';
+              core = true;
+            }
+            { pkg = triqs-dft-tools;
+              postscript = ''
+                depends_on("triqs/mpi-${triqs.spec.version}")
+                depends_on("triqs-dftkit/mpi-${triqs-dftkit.spec.version}")
+              '';
+              core = true;
+            }
           ]
         );
       }) pythons;

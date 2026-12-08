@@ -5,8 +5,9 @@ class Triqs(CMakePackage):
     """TRIQS: a Toolbox for Research on Interacting Quantum Systems"""
 
     homepage = "https://triqs.github.io"
-    url      = "https://github.com/TRIQS/triqs/archive/refs/tags/3.3.1.tar.gz"
+    url      = "https://github.com/TRIQS/triqs/releases/download/4.0.2/triqs-4.0.2.tar.gz"
 
+    version('4.0.2', sha256='0890b07541d4aea0ade35769084b903a68e2ca9a803f85c225b82dc7454f123e')
     version('4.0.0', sha256='6b09923bf8a950cf1f07c93f5385cfe82c963b2ac04d10eee12045f83e8907da')
     version('3.3.1', sha256='740efb57c9af39f4086115f8167a55833e84558261e0564c7179d8c17f911539')
     version('3.3.0', sha256='794bb02ed7e98498a93219831b270123ea0c893cc272ec9bb98217354b8f1b8d')

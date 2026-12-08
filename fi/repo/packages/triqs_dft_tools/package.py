@@ -2,10 +2,10 @@ from spack_repo.builtin.build_systems.cmake import CMakePackage
 from spack.package import *
 
 class TriqsDftTools(CMakePackage):
-    """TRIQS: continuous-time hybridization-expansion solver"""
+    """TRIQS: toolbox for ab initio calculations of correlated materials"""
 
     homepage = "https://triqs.github.io/dft_tools"
-    url      = "https://github.com/TRIQS/dft_tools/archive/refs/tags/3.3.1.tar.gz"
+    url      = "https://github.com/TRIQS/dft_tools/releases/download/4.0.0/dft_tools-4.0.0.tar.gz"
 
     version('4.0.0', sha256='377c5f076f30fcfbbfab5f216c1b12d7fe63bb665cb02977b5237d0480162be5')
     version('3.3.1', sha256='f4a9b9d44769fb7fe06892640217a915d133845169eae2fe450a41974c4b47c3')
@@ -21,6 +21,8 @@ class TriqsDftTools(CMakePackage):
     depends_on("fortran", type="build")
     depends_on('cmake', type='build')
     depends_on('mpi', type=('build', 'link'))
-    depends_on('triqs', type=('build', 'link'))
+    for v in ('3.0', '3.1', '3.2', '3.3', '4.0'):
+        depends_on(f'triqs@{v}', type=('build', 'link'), when=f'@{v}')
+    depends_on('triqs-dftkit@4.0', type=('build', 'run'), when='@4.0')
     depends_on('python@3.7:', type=('build', 'link', 'run'))
     extends('python')
