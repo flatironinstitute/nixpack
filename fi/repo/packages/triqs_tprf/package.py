@@ -5,8 +5,9 @@ class TriqsTprf(CMakePackage):
     """TRIQS: Two-Particle Response Function toolbox"""
 
     homepage = "https://triqs.github.io/tprf"
-    url      = "https://github.com/TRIQS/tprf/archive/refs/tags/3.3.1.tar.gz"
+    url      = "https://github.com/TRIQS/tprf/releases/download/4.0.1/tprf-4.0.1.tar.gz"
 
+    version('4.0.1', sha256='ac3ed567e22446f95f3d14983f4e85faa9f8867dabdc8db62934e56a486c2ced')
     version('4.0.0', sha256='5bb55c38b2f4bf8e581052c69022bed0b0805ef1419c544420dee7a76d353c6f')
     version('3.3.1', sha256='4a39648629888ec07c1a5c333ae5aa85ac04a46a7ec3b5d5d588cfe5246b7572')
     version('3.3.0', sha256='e703b490873293efa2835147c73b19b90860fe2e2d8b1ec9da79c8b602512b10')
@@ -21,6 +22,7 @@ class TriqsTprf(CMakePackage):
     depends_on("fortran", type="build")
     depends_on('cmake', type='build')
     depends_on('mpi', type=('build', 'link'))
-    depends_on('triqs', type=('build', 'link'))
+    for v in ('3.0', '3.1', '3.2', '3.3', '4.0'):
+        depends_on(f'triqs@{v}', type=('build', 'link'), when=f'@{v}')
     depends_on('python@3.7:', type=('build', 'link', 'run'))
     extends('python')
